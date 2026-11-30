@@ -1,0 +1,15 @@
+ОПИСЬ — зависимости нового интерфейса Атласа (app_atlas.html)
+Скачано 13.11.2026 с cdn.jsdelivr.net. Лежат здесь, а не рядом с кабинетом, потому что
+сервер (iki/api/server.py) отдаёт статику только из /vendor/ — и без входа.
+Существующие файлы vendor/ (Leaflet) не изменялись.
+
+файл                                   размер    версия   лицензия                 источник
+d3.min.js                              279 706   7.9.0    ISC                      npm d3
+topojson-client.min.js                   7 169   3.1.0    ISC                      npm topojson-client
+countries-110m.json                    107 761   2.0.2    ISC (данные Natural      npm world-atlas
+countries-50m.json                     756 420   2.0.2    Earth — общественное     npm world-atlas
+                                                          достояние)
+fonts/inter-*-wght-normal.woff2         67 184   5.1.0    SIL OFL 1.1              npm @fontsource-variable/inter
+fonts/ibm-plex-mono-*-{400,500}.woff2   46 568   5.1.0    SIL OFL 1.1              npm @fontsource/ibm-plex-mono
+
+Все лицензии допускают коммерческое использование. Сеть в работе не нужна.

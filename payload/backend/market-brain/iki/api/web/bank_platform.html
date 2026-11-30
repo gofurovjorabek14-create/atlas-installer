@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Атлас · Банк</title>
+<!-- Оформление по образцу интерфейса Foundry (Object Explorer): светлые карточки на сером, мелкий
+     плотный текст, цветные квадраты типов со счётчиками, вкладки, группы слева, глобальный поиск
+     с областью, «Список/Граф», выдвижная панель и карточка объекта. Цвета — палитра открытого набора
+     Blueprint (Apache 2.0). Чужих логотипов и названий нет. Всё внутри файла: кабинет не грузит CDN. -->
+<style>
+  :root { --bg:#F6F7F9; --card:#FFFFFF; --line:#D3D8DE; --line2:#E5E8EB; --ink:#1C2127; --mut:#5F6B7C; --hov:#EDEFF2;
+          --blue:#2D72D2; --blue-bg:rgba(45,114,210,.10); --green:#238551; --green-bg:rgba(35,133,81,.12);
+          --orange:#C87619; --orange-bg:rgba(200,118,25,.13); --red:#CD4246; --red-bg:rgba(205,66,70,.12); --gray-bg:rgba(143,153,168,.18);
+          --top:#FFFFFF; --shadow:0 0 0 1px rgba(17,20,24,.1), 0 1px 1px rgba(17,20,24,.2); --sh2:0 0 0 1px rgba(17,20,24,.1), 0 8px 24px rgba(17,20,24,.2); }
+  .тёмная { --bg:#252A31; --card:#2F343C; --line:#404854; --line2:#383E47; --ink:#F6F7F9; --mut:#ABB3BF; --hov:#383E47;
+            --blue:#4C90F0; --blue-bg:rgba(76,144,240,.18); --top:#1C2127; --shadow:0 0 0 1px rgba(17,20,24,.4), 0 1px 1px rgba(17,20,24,.4); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:13px/1.45 Inter, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  .верх { height:50px; background:var(--top); box-shadow:0 1px 0 var(--line); display:flex; align-items:center; gap:14px; padding:0 16px; position:sticky; top:0; z-index:4; }
+  .знак { display:flex; align-items:center; gap:8px; font-weight:600; font-size:14px; white-space:nowrap; }
+  .знак svg { width:18px; height:18px; }
+  .крошки { color:var(--mut); white-space:nowrap; }
+  .поиск { flex:1; max-width:640px; display:flex; height:30px; border-radius:2px; box-shadow:inset 0 0 0 1px var(--line); background:var(--card); }
+  .поиск select { border:0; background:transparent; padding:0 6px 0 10px; border-right:1px solid var(--line); max-width:150px; }
+  .поиск input { flex:1; border:0; background:transparent; padding:0 10px; outline:none; }
+  .поиск kbd { align-self:center; margin-right:8px; font:11px Consolas, monospace; color:var(--mut); border:1px solid var(--line); border-radius:3px; padding:0 4px; }
+  .кн { height:30px; padding:0 10px; border-radius:2px; border:0; background:var(--card); box-shadow:var(--shadow); cursor:pointer; white-space:nowrap; }
+  .кн:hover { background:var(--hov); }
+  .кн.синяя { background:var(--blue); color:#fff; box-shadow:none; }
+  .кн.синяя:hover { filter:brightness(.92); }
+  .кн:disabled { opacity:.55; cursor:wait; }
+  .кн.мал { height:24px; padding:0 8px; font-size:12px; }
+  .вкладки { display:flex; gap:20px; padding:0 16px 0 252px; background:var(--top); box-shadow:0 1px 0 var(--line); }
+  .вкладки a { padding:10px 0 9px; color:var(--mut); text-decoration:none; cursor:pointer; border-bottom:3px solid transparent; }
+  .вкладки a.акт { color:var(--blue); border-color:var(--blue); }
+  .тело { display:flex; min-height:calc(100vh - 92px); }
+  .лево { width:236px; flex:none; padding:14px 10px; border-right:1px solid var(--line); }
+  .лево h4 { margin:12px 8px 6px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--mut); font-weight:600; }
+  .пункт { display:flex; justify-content:space-between; align-items:center; padding:5px 8px; border-radius:2px; cursor:pointer; }
+  .пункт:hover { background:var(--hov); } .пункт.акт { background:var(--blue-bg); color:var(--blue); }
+  .счёт { font-size:11px; color:var(--mut); background:var(--gray-bg); border-radius:2px; padding:0 5px; min-width:20px; text-align:center; }
+  main { flex:1; padding:16px 22px 40px; min-width:0; }
+  .заг { display:flex; align-items:center; gap:10px; margin:6px 0 10px; }
+  .заг h2 { font-size:14px; margin:0; font-weight:600; }
+  .заг .прав { margin-left:auto; display:flex; gap:0; }
+  .переключ { display:flex; box-shadow:var(--shadow); border-radius:2px; }
+  .переключ button { border:0; background:var(--card); padding:0 9px; height:24px; cursor:pointer; font-size:12px; }
+  .переключ button.акт { background:var(--blue-bg); color:var(--blue); }
+  .сетка { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:8px; }
+  .карта { background:var(--card); box-shadow:var(--shadow); border-radius:2px; padding:9px 10px; display:flex; gap:10px; cursor:pointer; position:relative; }
+  .карта:hover { box-shadow:var(--sh2); }
+  .кв { width:28px; height:28px; border-radius:3px; flex:none; display:grid; place-items:center; color:#fff; }
+  .кв svg { width:16px; height:16px; }
+  .карта .имя { font-weight:600; display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .карта .что { color:var(--mut); font-size:12px; margin-top:2px; }
+  .метка { font-size:11px; padding:0 6px; border-radius:2px; line-height:18px; white-space:nowrap; }
+  .м-ок { background:var(--green-bg); color:var(--green); } .м-вн { background:var(--orange-bg); color:var(--orange); }
+  .м-ош { background:var(--red-bg); color:var(--red); } .м-пусто { background:var(--gray-bg); color:var(--mut); }
+  .число { font-size:11px; background:var(--blue-bg); color:var(--blue); border-radius:2px; padding:0 5px; }
+  .мои { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+  .мои .карта { width:250px; }
+  .граф { display:grid; grid-template-columns:200px 1fr 220px; gap:10px; }
+  .группа { background:transparent; border:1px dashed var(--line); padding:8px; border-radius:2px; display:flex; flex-direction:column; gap:8px; }
+  .группа > b { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); }
+  .iki { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+  .низ { grid-column:1 / span 3; }
+  .панель { position:fixed; top:0; right:0; width:min(780px, 100%); height:100vh; background:var(--card); box-shadow:var(--sh2); transform:translateX(105%);
+            transition:transform .18s ease; z-index:9; display:flex; flex-direction:column; }
+  .панель.откр { transform:none; }
+  .панель .шапка { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line); }
+  .панель .шапка h3 { margin:0; font-size:15px; flex:1; }
+  .панель .вкл { display:flex; gap:16px; padding:0 14px; border-bottom:1px solid var(--line2); }
+  .панель .вкл a { padding:8px 0; color:var(--mut); cursor:pointer; border-bottom:3px solid transparent; }
+  .панель .вкл a.акт { color:var(--blue); border-color:var(--blue); }
+  .панель .содерж { padding:12px 14px 40px; overflow:auto; flex:1; }
+  table { border-collapse:collapse; width:100%; margin:4px 0 14px; font-size:12px; }
+  th, td { padding:5px 8px; text-align:left; border-bottom:1px solid var(--line2); vertical-align:top; }
+  th { color:var(--mut); font-weight:600; background:transparent; box-shadow:inset 0 -1px 0 var(--line); }
+  tr:nth-child(even) td { background:rgba(143,153,168,.06); }
+  .раздел { font-weight:600; margin:14px 0 4px; }
+  .свойства td:first-child { color:var(--mut); width:40%; }
+  .ок { color:var(--green); } .нет { color:var(--red); }
+  .форма { display:grid; grid-template-columns:140px 1fr; gap:6px 10px; align-items:center; padding:10px; box-shadow:var(--shadow); border-radius:2px; margin:6px 0 12px; }
+  .форма input, .форма select, .форма textarea { box-shadow:inset 0 0 0 1px var(--line); border:0; border-radius:2px; padding:4px 8px; background:var(--card); }
+  .ответ { color:var(--blue); white-space:pre-wrap; margin:4px 0 10px; }
+  .выпад { position:absolute; top:42px; left:0; right:0; background:var(--card); box-shadow:var(--sh2); border-radius:2px; max-height:360px; overflow:auto; display:none; z-index:6; }
+  .выпад.откр { display:block; }
+  .выпад div { padding:6px 10px; cursor:pointer; display:flex; gap:8px; align-items:center; }
+  .выпад div:hover { background:var(--hov); }
+  .тихо { color:var(--mut); }
+  .строка { display:flex; gap:8px; align-items:center; }
+  @media (max-width: 1000px) { .лево { display:none; } .вкладки { padding-left:16px; } .граф, .iki { grid-template-columns:1fr; } .низ { grid-column:auto; } }
+</style>
+</head>
+<body>
+<div class="верх">
+  <div class="знак"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v18M5 12l9-9M5 12l10 9"/></svg>Атлас · Банк</div>
+  <span class="крошки">/ <span id="крошка">Обзор платформы</span></span>
+  <div class="поиск" style="position:relative">
+    <select id="область"><option value="">Все</option></select>
+    <input id="запрос" placeholder="Поиск по онтологии банка: номер клиента или договора, филиал, отрасль…" autocomplete="off">
+    <kbd>Enter</kbd>
+    <div class="выпад" id="выпад"></div>
+  </div>
+  <button class="кн" id="тема" title="Тёмная тема">◐</button>
+  <button class="кн" id="отчёт">Отчёт .xlsx</button>
+  <button class="кн синяя" id="конвейер">Запустить конвейер</button>
+</div>
+<nav class="вкладки" id="вкладки">
+  <a data-в="обзор" class="акт">Обзор</a><a data-в="объекты">Объекты</a><a data-в="типы">Типы объектов</a><a data-в="схема">Схема</a><a data-в="места">Рабочие места</a>
+</nav>
+<div class="тело">
+  <aside class="лево">
+    <div class="пункт акт" data-группа="">Все блоки <span class="счёт" id="г_все">—</span></div>
+    <div class="пункт" data-группа="мои">Мои рабочие места <span class="счёт" id="г_мои">—</span></div>
+    <h4>Группы блоков</h4>
+    <div id="группы"></div>
+    <h4>Состояние</h4>
+    <div class="пункт тихо" id="итог" style="cursor:default">загрузка…</div>
+  </aside>
+  <main id="главное"></main>
+</div>
+<div class="панель" id="панель"><div class="шапка"><span id="п_значок"></span><h3 id="п_заг"></h3><button class="кн мал" id="п_закр">Закрыть</button></div>
+  <div class="вкл" id="п_вкл"></div><div class="содерж" id="п_содерж"></div></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const ГРУППЫ = {"Данные": ["контур","системы","агент","интеграция"], "Онтология и решения": ["онтология","решения"], "Приложения": ["приложения"],
+                "Модели и аналитика": ["моделирование","аналитика"], "Платформа": ["ядро","инфраструктура"]};
+const ЦВЕТ = {контур:"#2D72D2", системы:"#147EB3", агент:"#0D8050", интеграция:"#00A396", онтология:"#7961DB", решения:"#C87619",
+              приложения:"#D1980B", моделирование:"#9D3F9D", аналитика:"#CD4246", ядро:"#404854", инфраструктура:"#5F6B7C"};
+const ЗНАЧОК = {
+  контур:'<path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  системы:'<path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM17 14v8M13 18h8"/>',
+  агент:'<path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/>',
+  интеграция:'<path d="M4 6h6M4 12h10M4 18h6M14 6h6v12h-6"/>',
+  онтология:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M11 7l-5 9M13 7l5 9M7.5 18h9"/>',
+  решения:'<path d="M5 3h10l4 4v14H5zM9 12l2 2 4-4"/>',
+  приложения:'<path d="M3 5h18v14H3zM3 9h18M8 13h8"/>',
+  моделирование:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+  аналитика:'<path d="M3 3v18h18M7 15l4-5 3 3 5-7"/>',
+  ядро:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  инфраструктура:'<path d="M4 4h16v5H4zM4 15h16v5H4zM8 6.5h.01M8 17.5h.01M12 9v6"/>',
+  объект:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>'};
+let ВКЛАДКА = "обзор", ВИД = "список", ГРУППА = "", ПАНЕЛЬ = null, МЕСТА = [];
+
+function esc(v){ return String(v ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+const ДОЛЯ = /доля|просрочк|^pd|_pd|ece|порог_pd/i;
+function число(v, ключ=""){ if (typeof v === "number") { if (ДОЛЯ.test(ключ) && Math.abs(v) <= 1 && !Number.isInteger(v)) return (v*100).toFixed(2).replace(".",",") + " %"; return v.toLocaleString("ru-RU", {maximumFractionDigits:4}); } if (typeof v === "boolean") return v ? "да" : "нет"; return esc(v); }
+async function взять(url){ const r = await fetch(url); return r.json(); }
+async function отправить(url, тело){ const r = await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(тело||{})}); return r.json(); }
+const кв = (ключ, цвет) => `<span class="кв" style="background:${цвет || ЦВЕТ[ключ] || "#5F6B7C"}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ЗНАЧОК[ключ] || ЗНАЧОК.объект}</svg></span>`;
+const метка = с => { const к = {"работает":"м-ок","внимание":"м-вн","частично":"м-вн","ошибка":"м-ош"}[с] || "м-пусто"; return `<span class="метка ${к}">${esc(с || "нет данных")}</span>`; };
+
+function таблица(строки, предел=40){
+  if (!строки || !строки.length) return "<p class='тихо'>пусто</p>";
+  if (typeof строки[0] !== "object" || строки[0] === null) return "<p>" + строки.map(esc).join(", ") + "</p>";
+  const кол = [...new Set(строки.slice(0,предел).flatMap(с => Object.keys(с)))].slice(0,12);
+  const я = (v, к) => (v !== null && typeof v === "object") ? esc(JSON.stringify(v)).slice(0,160) : (v === true ? "<span class='ок'>✓</span>" : v === false ? "<span class='нет'>✗</span>" : число(v, к));
+  return `<table><tr>${кол.map(к => `<th>${esc(к.replaceAll("_"," "))}</th>`).join("")}</tr>` + строки.slice(0,предел).map(с => `<tr>${кол.map(к => `<td>${я(с[к], к)}</td>`).join("")}</tr>`).join("") + "</table>" +
+    (строки.length > предел ? `<p class="тихо">показано ${предел} из ${строки.length}</p>` : "");
+}
+function отрисовать(д, г=0){
+  if (Array.isArray(д)) return таблица(д);
+  if (д === null || typeof д !== "object") return `<p>${число(д)}</p>`;
+  const п = [], с = [];
+  for (const [к,в] of Object.entries(д)) (в !== null && typeof в === "object") ? с.push([к,в]) : п.push([к,в]);
+  let html = п.length ? `<table class="свойства">${п.map(([к,в]) => `<tr><td>${esc(к.replaceAll("_"," "))}</td><td>${число(в, к)}</td></tr>`).join("")}</table>` : "";
+  for (const [к,в] of с) html += `<div class="раздел">${esc(к.replaceAll("_"," "))}</div>` + (г < 2 ? отрисовать(в, г+1) : `<p>${esc(JSON.stringify(в)).slice(0,400)}</p>`);
+  return html;
+}
+
+let СВОДКА = null;
+async function загрузить(){
+  СВОДКА = await взять("/api/bank/platform");
+  const пр = await взять("/api/bank/platform/" + encodeURIComponent("приложения"));
+  МЕСТА = пр.рабочие_места || [];
+  $("#итог").textContent = `${СВОДКА.словами} · ${СВОДКА.когда}`;
+  $("#г_все").textContent = СВОДКА.блоков; $("#г_мои").textContent = МЕСТА.length;
+  $("#группы").innerHTML = Object.entries(ГРУППЫ).map(([г, б]) => `<div class="пункт" data-группа="${esc(г)}">${esc(г)} <span class="счёт">${б.length}</span></div>`).join("");
+  document.querySelectorAll("[data-группа]").forEach(э => э.onclick = () => { ГРУППА = э.dataset.группа; document.querySelectorAll("[data-группа]").forEach(х => х.classList.toggle("акт", х === э)); if (ГРУППА === "мои") { показать_вкладку("места"); } else { показать_вкладку("обзор"); } });
+  const онт = СВОДКА.блоки.find(б => б.блок === "онтология");
+  $("#область").innerHTML = `<option value="">Все</option>` + ["БанкКлиент","БанкДоговор","БанкФилиал","БанкОтрасль"].map(т => `<option value="${т}">${т.replace("Банк","")}</option>`).join("");
+  отрисовать_главное();
+}
+
+function карта_блока(б){
+  const ч = Object.entries(б.числа || {})[0];
+  return `<div class="карта" data-блок="${esc(б.блок)}">${кв(б.блок)}<div style="min-width:0"><div class="имя">${esc(б.название)} ${ч ? `<span class="число">${число(ч[1], ч[0])}</span>` : ""} ${метка(б.состояние)}</div>
+    <div class="что">${esc(б.словами || "")}</div></div></div>`;
+}
+
+function отрисовать_главное(){
+  if (!СВОДКА) return;
+  const м = $("#главное");
+  if (ВКЛАДКА === "обзор"){
+    const блоки = СВОДКА.блоки.filter(б => !ГРУППА || (ГРУППЫ[ГРУППА] || []).includes(б.блок));
+    м.innerHTML = `<div class="заг"><h2>Мои рабочие места</h2><span class="счёт">${МЕСТА.length}</span></div>
+      <div class="мои">${МЕСТА.map(р => `<div class="карта" data-место="${esc(р.ключ)}">${кв("приложения", "#147EB3")}<div><div class="имя">${esc(р.название)}</div><div class="что">${esc(р.роль.replaceAll("_"," "))} · виджетов ${р.виджетов}${р.своё ? " · своё" : ""}</div></div></div>`).join("")}</div>
+      <div class="заг"><h2>${esc(ГРУППА || "Блоки схемы")}</h2><span class="счёт">${блоки.length}</span>
+        <div class="прав"><div class="переключ"><button data-вид="список" class="${ВИД==="список"?"акт":""}">☰ Список</button><button data-вид="граф" class="${ВИД==="граф"?"акт":""}">⌘ Граф</button></div></div></div>` +
+      (ВИД === "список" ? `<div class="сетка">${блоки.map(карта_блока).join("")}</div>` : граф());
+    м.querySelectorAll("[data-вид]").forEach(b => b.onclick = () => { ВИД = b.dataset.вид; отрисовать_главное(); });
+  } else if (ВКЛАДКА === "схема"){ ВИД = "граф"; м.innerHTML = `<div class="заг"><h2>Схема Iki</h2><span class="тихо">блоки расставлены, как на схеме архитектуры</span></div>` + граф(); }
+  else if (ВКЛАДКА === "объекты"){ объекты(); return; }
+  else if (ВКЛАДКА === "типы"){ типы(); return; }
+  else if (ВКЛАДКА === "места"){ места(); return; }
+  м.querySelectorAll("[data-блок]").forEach(э => э.onclick = () => открыть_блок(э.dataset.блок));
+  м.querySelectorAll("[data-место]").forEach(э => э.onclick = () => открыть_место(э.dataset.место));
+}
+
+function граф(){
+  const б = к => { const x = СВОДКА.блоки.find(в => в.блок === к); return x ? карта_блока(x) : ""; };
+  return `<div class="граф"><div class="группа"><b>Контур организации</b>${б("контур")}${б("агент")}<b>Системы организации</b>${б("системы")}</div>
+    <div class="группа"><b>Iki</b><div class="iki">${б("интеграция")}${б("онтология")}${б("решения")}${б("приложения")}${б("моделирование")}${б("аналитика")}<div style="grid-column:span 2">${б("ядро")}</div></div></div>
+    <div class="группа"><b>Модули Iki</b><div class="карта" data-место="правление">${кв("аналитика","#2D72D2")}<div><div class="имя">Панель руководителя ${метка("работает")}</div><div class="что">рабочее место правления</div></div></div></div>
+    <div class="группа низ"><b>Инфраструктура организации</b>${б("инфраструктура")}</div></div>`;
+}
+
+async function объекты(){
+  const о = await взять("/api/bank/platform/" + encodeURIComponent("онтология"));
+  const м = $("#главное");
+  const типы = Object.entries(о.по_типам || {});
+  м.innerHTML = `<div class="заг"><h2>Объекты онтологии банка</h2><span class="счёт">${число(о.объектов || 0)}</span><span class="тихо">связей ${число(о.связей || 0)}</span></div>
+    <div class="сетка">${типы.map(([т, n]) => `<div class="карта" data-тип="${esc(т)}">${кв("онтология", {"БанкКлиент":"#2D72D2","БанкДоговор":"#C87619","БанкФилиал":"#238551","БанкОтрасль":"#7961DB"}[т])}<div><div class="имя">${esc(т.replace("Банк",""))} <span class="число">${число(n)}</span></div><div class="что">найдите объект строкой поиска сверху: номер или название</div></div></div>`).join("")}</div>
+    <div class="заг" style="margin-top:18px"><h2>Найдено</h2></div><div id="найдено" class="тихо">введите запрос в строку поиска</div>`;
+  м.querySelectorAll("[data-тип]").forEach(э => э.onclick = () => { $("#область").value = э.dataset.тип; $("#запрос").focus(); });
+}
+
+async function типы(){
+  const о = await взять("/api/bank/platform/" + encodeURIComponent("онтология"));
+  $("#главное").innerHTML = `<div class="заг"><h2>Типы объектов</h2><span class="счёт">${(о.типы||[]).length}</span></div>${таблица(о.типы || [])}
+    <div class="заг"><h2>Типы связей</h2><span class="счёт">${(о.связи||[]).length}</span></div>${таблица(о.связи || [])}
+    <div class="заг"><h2>Действия</h2><span class="счёт">${(о.действия||[]).length}</span></div>${таблица(о.действия || [])}`;
+}
+
+function места(){
+  $("#главное").innerHTML = `<div class="заг"><h2>Рабочие места</h2><span class="счёт">${МЕСТА.length}</span><span class="тихо">собираются из каталога виджетов без кода</span></div>
+    <div class="сетка">${МЕСТА.map(р => `<div class="карта" data-место="${esc(р.ключ)}">${кв("приложения","#147EB3")}<div><div class="имя">${esc(р.название)} <span class="число">${р.виджетов}</span></div><div class="что">${esc(р.роль.replaceAll("_"," "))}</div></div></div>`).join("")}</div>`;
+  document.querySelectorAll("#главное [data-место]").forEach(э => э.onclick = () => открыть_место(э.dataset.место));
+}
+
+function панель(заголовок, значок, вкладки){
+  $("#п_заг").textContent = заголовок; $("#п_значок").innerHTML = значок || "";
+  $("#п_вкл").innerHTML = (вкладки || []).map((в,i) => `<a data-пв="${i}" class="${i===0?"акт":""}">${esc(в[0])}</a>`).join("");
+  const показать = i => { $("#п_содерж").innerHTML = вкладки[i][1](); document.querySelectorAll("[data-пв]").forEach(a => a.classList.toggle("акт", +a.dataset.пв === i)); (вкладки[i][2] || (()=>{}))(); };
+  document.querySelectorAll("[data-пв]").forEach(a => a.onclick = () => показать(+a.dataset.пв));
+  $("#панель").classList.add("откр"); if (вкладки && вкладки.length) показать(0);
+}
+const форма_решения = (номер="") => `<div class="форма"><label>Договор №</label><input id="ф_дог" type="number" value="${esc(номер)}">
+  <label>Решение</label><select id="ф_реш"><option>наблюдать</option><option>одобрить</option><option>реструктуризировать</option><option>отклонить</option><option>взыскание</option></select>
+  <label>Основание</label><textarea id="ф_осн" rows="2" placeholder="почему (обязательно)"></textarea>
+  <label>Кто решает</label><input id="ф_кто" value="инспектор_1">
+  <label>Роль</label><select id="ф_роль"><option value="кредитный_инспектор">Кредитный инспектор</option><option value="риск_менеджер">Риск-менеджер</option><option value="правление">Правление</option><option value="аудитор">Аудитор</option></select>
+  <span></span><button class="кн синяя" id="ф_пуск">Зафиксировать</button></div><div class="ответ" id="ф_ответ"></div>`;
+const привязать_форму = () => { const п = $("#ф_пуск"); if (п) п.onclick = async () => { const о = await отправить("/api/bank/platform/decision", {договор:+$("#ф_дог").value, решение:$("#ф_реш").value, основание:$("#ф_осн").value, кто:$("#ф_кто").value, роль:$("#ф_роль").value}); $("#ф_ответ").textContent = (о.словами || о.error || "") + (о.заявка ? "\nзаявка " + о.заявка : ""); }; };
+
+async function открыть_блок(блок){
+  const д = await взять("/api/bank/platform/" + encodeURIComponent(блок));
+  const б = СВОДКА.блоки.find(x => x.блок === блок) || {};
+  const вкл = [["Обзор", () => отрисовать(д)]];
+  if (блок === "решения") {
+    вкл.unshift(["Действия", () => форма_решения("11") + `<div class="раздел">Ждут согласования</div>` + ((д.ждут_согласования||[]).map(з => `<div class="форма"><span>${esc(з.ид)}</span><span>${esc(з.параметры.решение)} · ${esc(з.основание)}<br><span class="строка"><input id="с_${з.ид}" value="член_правления_1"> <button class="кн мал синяя" data-согл="${з.ид}">Согласовать</button></span></span></div>`).join("") || "<p class='тихо'>нет</p>"),
+      () => { привязать_форму(); document.querySelectorAll("[data-согл]").forEach(к => к.onclick = async () => { const ид = к.dataset.согл; const о = await отправить("/api/bank/platform/approve", {заявка:ид, кто:$("#с_"+ид).value, согласовать:true}); к.parentElement.insertAdjacentHTML("afterend", "<div class='ответ'>" + esc(о.словами || "") + "</div>"); }); }]);
+  }
+  панель(б.название || блок, кв(блок), вкл);
+}
+
+async function открыть_место(ключ){
+  const э = await взять("/api/bank/platform/screen?место=" + encodeURIComponent(ключ));
+  панель("Рабочее место: " + (э.название || ключ), кв("приложения","#147EB3"), [["Виджеты", () => (э.виджеты || []).map(в => `<div class="раздел">${esc(в.название || в.ключ)} <span class="тихо">· блок «${esc(в.блок||"")}»</span></div>` +
+    (в.беда ? `<p class="нет">${esc(в.беда)}</p>` : в.вид === "форма" ? форма_решения() : в.вид === "ряд" ? таблица((в.данные.x||[]).map((x,i) => ({месяц:x, доля_просрочки:(в.данные.y||[])[i]}))) : отрисовать(в.данные))).join(""), привязать_форму]]);
+}
+
+async function открыть_объект(тип, ключ){
+  const к = await взять("/api/bank/platform/card?" + new URLSearchParams({тип, ключ}));
+  if (к.error) return панель("Нет объекта", "", [["", () => esc(к.error)]]);
+  const о = к.объект;
+  const цвет = {"БанкКлиент":"#2D72D2","БанкДоговор":"#C87619","БанкФилиал":"#238551","БанкОтрасль":"#7961DB"}[о.тип];
+  const вкл = [["Свойства", () => `<table class="свойства">${Object.entries(о.свойства).map(([кк,в]) => `<tr><td>${esc(кк.replaceAll("_"," "))}</td><td>${число(в, кк)}</td></tr>`).join("")}</table>`],
+    ["Связи", () => таблица((к.связи||[]).map(с => ({тип:с.тип, направление:с.направление, объект:с.заголовок, тип_объекта:с.тип_соседа, свойства:с.свойства})), 50)],
+    ["История", () => таблица(к.история || [])], ["След действий", () => таблица(к.след || [])]];
+  if (о.тип === "БанкДоговор") вкл.splice(1, 0, ["Действия", () => форма_решения(о.ключ), привязать_форму]);
+  панель(о.заголовок, кв("объект", цвет), вкл);
+}
+
+let таймер = null;
+async function искать(){
+  const q = $("#запрос").value.trim(); const в = $("#выпад");
+  if (!q) { в.classList.remove("откр"); return; }
+  const р = await взять("/api/bank/platform/search?" + new URLSearchParams({q, тип:$("#область").value}));
+  const цвет = {"БанкКлиент":"#2D72D2","БанкДоговор":"#C87619","БанкФилиал":"#238551","БанкОтрасль":"#7961DB"};
+  const строки = (р.найдено || []).map(н => `<div data-о="${esc(н.тип)}|${esc(н.ключ)}">${кв("объект", цвет[н.тип])}<span>${esc(н.заголовок)}</span><span class="метка м-пусто">${esc(н.название_типа)}</span></div>`).join("");
+  в.innerHTML = `<div class="тихо">Искать «${esc(q)}»: найдено ${(р.найдено||[]).length}</div>` + строки; в.classList.add("откр");
+  в.querySelectorAll("[data-о]").forEach(э => э.onclick = () => { const [т, к] = э.dataset.о.split("|"); в.classList.remove("откр"); открыть_объект(т, к); });
+  const н = $("#найдено"); if (н) н.innerHTML = строки ? `<div class="выпад откр" style="position:static;box-shadow:var(--shadow)">${строки}</div>` : "ничего не найдено";
+  if (н) н.querySelectorAll("[data-о]").forEach(э => э.onclick = () => { const [т, к] = э.dataset.о.split("|"); открыть_объект(т, к); });
+}
+function показать_вкладку(в){ ВКЛАДКА = в; document.querySelectorAll("[data-в]").forEach(a => a.classList.toggle("акт", a.dataset.в === в)); $("#крошка").textContent = {обзор:"Обзор платформы", объекты:"Объекты", типы:"Типы объектов", схема:"Схема", места:"Рабочие места"}[в]; отрисовать_главное(); }
+document.querySelectorAll("[data-в]").forEach(a => a.onclick = () => показать_вкладку(a.dataset.в));
+$("#запрос").oninput = () => { clearTimeout(таймер); таймер = setTimeout(искать, 250); };
+$("#запрос").onkeydown = e => { if (e.key === "Enter") искать(); if (e.key === "Escape") $("#выпад").classList.remove("откр"); };
+document.addEventListener("click", e => { if (!e.target.closest(".поиск")) $("#выпад").classList.remove("откр"); });
+$("#п_закр").onclick = () => $("#панель").classList.remove("откр");
+try { if (localStorage.getItem("атлас_тема") === "тёмная") document.body.classList.add("тёмная"); } catch (e) {}
+$("#тема").onclick = () => { document.body.classList.toggle("тёмная"); try { localStorage.setItem("атлас_тема", document.body.classList.contains("тёмная") ? "тёмная" : ""); } catch (e) {} };
+$("#отчёт").onclick = async () => { const о = await отправить("/api/bank/platform/report"); $("#итог").textContent = о.словами || о.error; };
+$("#конвейер").onclick = async () => { const к = $("#конвейер"); к.disabled = true; к.textContent = "Конвейер идёт… (~2 мин)";
+  try { const о = await отправить("/api/bank/platform/run", {}); $("#итог").textContent = `конвейер: ${о.ок ? "все шаги прошли" : "остановлен"} за ${о.секунд} с`; await загрузить(); }
+  finally { к.disabled = false; к.textContent = "Запустить конвейер"; } };
+загрузить();
+</script>
+</body>
+</html>
