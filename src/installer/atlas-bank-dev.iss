@@ -1,0 +1,6 @@
+#include "setup\defines.iss"
+#include "setup\setup_section.iss"
+#include "content\languages_tasks.iss"
+#include "content\files.iss"
+#include "integration\shortcuts_and_run.iss"
+#include "integration\uninstall.iss"
