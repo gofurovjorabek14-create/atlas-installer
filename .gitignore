@@ -1,0 +1,47 @@
+# Build output (tools/build.py)
+dist/
+build/
+
+# Python / tooling caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+
+# Local configuration and secrets
+.env
+*.env
+!config/*.env.example
+*.seed
+*.pem
+*.key
+*.pfx
+*.token
+*.secret
+
+# Logs, temp and IDE files
+*.log
+*.tmp
+*.bak
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# Heavy assets kept outside git (docs/EXTERNAL_ASSETS.md)
+payload/.venv/
+payload/backend/wheels/
+*.gguf
+*.sqlite
+*.sqlite3
+*.db
+*.whl
+*.exe
+*.dll
+*.msi
+*.zip
+*.7z
+*.rar
