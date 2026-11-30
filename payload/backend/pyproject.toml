@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlas-core"
+version = "1.0.0"
+description = "Ядро-хаб приватности Атласа (форк iki_core из iki-platform, без hub/ -- Атлас работает как один процесс, не сетевой склад для нескольких продуктов)."
+requires-python = ">=3.10"
+dependencies = []          # ядро-хаб на стандартной библиотеке
+
+[tool.setuptools.packages.find]
+include = ["iki_core*"]
