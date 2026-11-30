@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iki-atlas"
+version = "0.0.1"
+description = "АТЛАС — регулярная аналитическая функция для бизнеса (IKI subsystem)"
+requires-python = ">=3.10"
+dependencies = []          # P0: stdlib-only (спина IKI переиспользуется, не тянется)
+
+[tool.setuptools.packages.find]
+include = ["atlas*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

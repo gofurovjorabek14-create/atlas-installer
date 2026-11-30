@@ -1,0 +1,25 @@
+{
+  "_comment": "Единый реестр self-hosted моделей всей платформы (обезличенных). Веса грузятся общим bootstrap'ом из внутреннего источника (local/minio в prod); sha256 проставляются при подготовке зеркала — тогда проверяется целостность. Модели платформ регистрируются здесь при переводе на iki_core.",
+  "models": [
+    {
+      "name": "detector-yolo", "version": "yolov8n-onnx-1.0", "backend": "vision-onnx",
+      "source_ref": "ultralytics/assets", "tags": ["video", "detection", "anonymous"],
+      "files": [{ "filename": "yolov8n.onnx", "sha256": "" }]
+    },
+    {
+      "name": "audio-events", "version": "acoustic-events-onnx-1.0", "backend": "audio-onnx",
+      "source_ref": "iki/acoustic-safety-events", "tags": ["audio", "events", "no-speech"],
+      "files": [{ "filename": "audio_events.onnx", "sha256": "" }]
+    },
+    {
+      "name": "ner-rubert", "version": "rubert-base-cased-nerel-1.0", "backend": "nlp-transformer",
+      "source_ref": "DeepPavlov/rubert-base-cased", "tags": ["nlp", "ner", "ru"],
+      "files": [
+        { "filename": "config.json", "sha256": "" },
+        { "filename": "tokenizer_config.json", "sha256": "" },
+        { "filename": "vocab.txt", "sha256": "" },
+        { "filename": "model.safetensors", "sha256": "" }
+      ]
+    }
+  ]
+}
