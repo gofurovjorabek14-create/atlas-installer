@@ -1,0 +1,661 @@
+{
+  "supergroups": [
+    {
+      "key": "banking_and_finance",
+      "label": "Банкинг и финансы",
+      "scope": "Отрасль: Банкинг и финансы"
+    },
+    {
+      "key": "retail_and_ecommerce",
+      "label": "Розничная торговля и e-commerce",
+      "scope": "Отрасль: Розничная торговля и e-commerce"
+    },
+    {
+      "key": "wholesale_and_trade",
+      "label": "Оптовая торговля, импорт и дистрибуция",
+      "scope": "Отрасль: Оптовая торговля, импорт и дистрибуция"
+    },
+    {
+      "key": "manufacturing",
+      "label": "Производство",
+      "scope": "Отрасль: Производство"
+    },
+    {
+      "key": "logistics_and_supply_chain",
+      "label": "Логистика и цепочки поставок",
+      "scope": "Отрасль: Логистика и цепочки поставок"
+    },
+    {
+      "key": "healthcare",
+      "label": "Здравоохранение",
+      "scope": "Отрасль: Здравоохранение"
+    },
+    {
+      "key": "education",
+      "label": "Образование",
+      "scope": "Отрасль: Образование"
+    },
+    {
+      "key": "energy_and_utilities",
+      "label": "Энергетика и ЖКХ",
+      "scope": "Отрасль: Энергетика и ЖКХ"
+    },
+    {
+      "key": "insurance",
+      "label": "Страхование",
+      "scope": "Отрасль: Страхование"
+    },
+    {
+      "key": "telecom",
+      "label": "Телеком",
+      "scope": "Отрасль: Телеком"
+    },
+    {
+      "key": "real_estate_and_construction",
+      "label": "Недвижимость и строительство",
+      "scope": "Отрасль: Недвижимость и строительство"
+    }
+  ],
+  "clusters": [
+    {
+      "key": "banking_and_finance.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Банкинг и финансы",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Банкинг и финансы»",
+      "supergroup_key": "banking_and_finance"
+    },
+    {
+      "key": "banking_and_finance.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Банкинг и финансы",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Банкинг и финансы»",
+      "supergroup_key": "banking_and_finance"
+    },
+    {
+      "key": "banking_and_finance.sales_and_revenue",
+      "label": "Продажи и выручка — Банкинг и финансы",
+      "scope": "Продажи и выручка применительно к отрасли «Банкинг и финансы»",
+      "supergroup_key": "banking_and_finance"
+    },
+    {
+      "key": "banking_and_finance.operational_efficiency",
+      "label": "Операционная эффективность — Банкинг и финансы",
+      "scope": "Операционная эффективность применительно к отрасли «Банкинг и финансы»",
+      "supergroup_key": "banking_and_finance"
+    },
+    {
+      "key": "banking_and_finance.hr_and_talent",
+      "label": "HR и таланты — Банкинг и финансы",
+      "scope": "HR и таланты применительно к отрасли «Банкинг и финансы»",
+      "supergroup_key": "banking_and_finance"
+    },
+    {
+      "key": "banking_and_finance.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Банкинг и финансы",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Банкинг и финансы»",
+      "supergroup_key": "banking_and_finance"
+    },
+    {
+      "key": "banking_and_finance.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Банкинг и финансы",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Банкинг и финансы»",
+      "supergroup_key": "banking_and_finance"
+    },
+    {
+      "key": "banking_and_finance.risk_and_compliance",
+      "label": "Риски и комплаенс — Банкинг и финансы",
+      "scope": "Риски и комплаенс применительно к отрасли «Банкинг и финансы»",
+      "supergroup_key": "banking_and_finance"
+    },
+    {
+      "key": "banking_and_finance.technology_and_digital",
+      "label": "Технологии и цифровизация — Банкинг и финансы",
+      "scope": "Технологии и цифровизация применительно к отрасли «Банкинг и финансы»",
+      "supergroup_key": "banking_and_finance"
+    },
+    {
+      "key": "banking_and_finance.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Банкинг и финансы",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Банкинг и финансы»",
+      "supergroup_key": "banking_and_finance"
+    },
+    {
+      "key": "retail_and_ecommerce.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Розничная торговля и e-commerce",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Розничная торговля и e-commerce»",
+      "supergroup_key": "retail_and_ecommerce"
+    },
+    {
+      "key": "retail_and_ecommerce.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Розничная торговля и e-commerce",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Розничная торговля и e-commerce»",
+      "supergroup_key": "retail_and_ecommerce"
+    },
+    {
+      "key": "retail_and_ecommerce.sales_and_revenue",
+      "label": "Продажи и выручка — Розничная торговля и e-commerce",
+      "scope": "Продажи и выручка применительно к отрасли «Розничная торговля и e-commerce»",
+      "supergroup_key": "retail_and_ecommerce"
+    },
+    {
+      "key": "retail_and_ecommerce.operational_efficiency",
+      "label": "Операционная эффективность — Розничная торговля и e-commerce",
+      "scope": "Операционная эффективность применительно к отрасли «Розничная торговля и e-commerce»",
+      "supergroup_key": "retail_and_ecommerce"
+    },
+    {
+      "key": "retail_and_ecommerce.hr_and_talent",
+      "label": "HR и таланты — Розничная торговля и e-commerce",
+      "scope": "HR и таланты применительно к отрасли «Розничная торговля и e-commerce»",
+      "supergroup_key": "retail_and_ecommerce"
+    },
+    {
+      "key": "retail_and_ecommerce.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Розничная торговля и e-commerce",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Розничная торговля и e-commerce»",
+      "supergroup_key": "retail_and_ecommerce"
+    },
+    {
+      "key": "retail_and_ecommerce.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Розничная торговля и e-commerce",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Розничная торговля и e-commerce»",
+      "supergroup_key": "retail_and_ecommerce"
+    },
+    {
+      "key": "retail_and_ecommerce.risk_and_compliance",
+      "label": "Риски и комплаенс — Розничная торговля и e-commerce",
+      "scope": "Риски и комплаенс применительно к отрасли «Розничная торговля и e-commerce»",
+      "supergroup_key": "retail_and_ecommerce"
+    },
+    {
+      "key": "retail_and_ecommerce.technology_and_digital",
+      "label": "Технологии и цифровизация — Розничная торговля и e-commerce",
+      "scope": "Технологии и цифровизация применительно к отрасли «Розничная торговля и e-commerce»",
+      "supergroup_key": "retail_and_ecommerce"
+    },
+    {
+      "key": "retail_and_ecommerce.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Розничная торговля и e-commerce",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Розничная торговля и e-commerce»",
+      "supergroup_key": "retail_and_ecommerce"
+    },
+    {
+      "key": "manufacturing.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Производство",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Производство",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.sales_and_revenue",
+      "label": "Продажи и выручка — Производство",
+      "scope": "Продажи и выручка применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.operational_efficiency",
+      "label": "Операционная эффективность — Производство",
+      "scope": "Операционная эффективность применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.hr_and_talent",
+      "label": "HR и таланты — Производство",
+      "scope": "HR и таланты применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Производство",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Производство",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.risk_and_compliance",
+      "label": "Риски и комплаенс — Производство",
+      "scope": "Риски и комплаенс применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.technology_and_digital",
+      "label": "Технологии и цифровизация — Производство",
+      "scope": "Технологии и цифровизация применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Производство",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "logistics_and_supply_chain.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Логистика и цепочки поставок",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Логистика и цепочки поставок",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.sales_and_revenue",
+      "label": "Продажи и выручка — Логистика и цепочки поставок",
+      "scope": "Продажи и выручка применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.operational_efficiency",
+      "label": "Операционная эффективность — Логистика и цепочки поставок",
+      "scope": "Операционная эффективность применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.hr_and_talent",
+      "label": "HR и таланты — Логистика и цепочки поставок",
+      "scope": "HR и таланты применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Логистика и цепочки поставок",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Логистика и цепочки поставок",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.risk_and_compliance",
+      "label": "Риски и комплаенс — Логистика и цепочки поставок",
+      "scope": "Риски и комплаенс применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.technology_and_digital",
+      "label": "Технологии и цифровизация — Логистика и цепочки поставок",
+      "scope": "Технологии и цифровизация применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Логистика и цепочки поставок",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "healthcare.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Здравоохранение",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Здравоохранение",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.sales_and_revenue",
+      "label": "Продажи и выручка — Здравоохранение",
+      "scope": "Продажи и выручка применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.operational_efficiency",
+      "label": "Операционная эффективность — Здравоохранение",
+      "scope": "Операционная эффективность применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.hr_and_talent",
+      "label": "HR и таланты — Здравоохранение",
+      "scope": "HR и таланты применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Здравоохранение",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Здравоохранение",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.risk_and_compliance",
+      "label": "Риски и комплаенс — Здравоохранение",
+      "scope": "Риски и комплаенс применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.technology_and_digital",
+      "label": "Технологии и цифровизация — Здравоохранение",
+      "scope": "Технологии и цифровизация применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Здравоохранение",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "education.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Образование",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Образование",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.sales_and_revenue",
+      "label": "Продажи и выручка — Образование",
+      "scope": "Продажи и выручка применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.operational_efficiency",
+      "label": "Операционная эффективность — Образование",
+      "scope": "Операционная эффективность применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.hr_and_talent",
+      "label": "HR и таланты — Образование",
+      "scope": "HR и таланты применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Образование",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Образование",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.risk_and_compliance",
+      "label": "Риски и комплаенс — Образование",
+      "scope": "Риски и комплаенс применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.technology_and_digital",
+      "label": "Технологии и цифровизация — Образование",
+      "scope": "Технологии и цифровизация применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Образование",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "energy_and_utilities.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Энергетика и ЖКХ",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Энергетика и ЖКХ",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.sales_and_revenue",
+      "label": "Продажи и выручка — Энергетика и ЖКХ",
+      "scope": "Продажи и выручка применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.operational_efficiency",
+      "label": "Операционная эффективность — Энергетика и ЖКХ",
+      "scope": "Операционная эффективность применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.hr_and_talent",
+      "label": "HR и таланты — Энергетика и ЖКХ",
+      "scope": "HR и таланты применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Энергетика и ЖКХ",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Энергетика и ЖКХ",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.risk_and_compliance",
+      "label": "Риски и комплаенс — Энергетика и ЖКХ",
+      "scope": "Риски и комплаенс применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.technology_and_digital",
+      "label": "Технологии и цифровизация — Энергетика и ЖКХ",
+      "scope": "Технологии и цифровизация применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Энергетика и ЖКХ",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "insurance.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Страхование",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Страхование",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.sales_and_revenue",
+      "label": "Продажи и выручка — Страхование",
+      "scope": "Продажи и выручка применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.operational_efficiency",
+      "label": "Операционная эффективность — Страхование",
+      "scope": "Операционная эффективность применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.hr_and_talent",
+      "label": "HR и таланты — Страхование",
+      "scope": "HR и таланты применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Страхование",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Страхование",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.risk_and_compliance",
+      "label": "Риски и комплаенс — Страхование",
+      "scope": "Риски и комплаенс применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.technology_and_digital",
+      "label": "Технологии и цифровизация — Страхование",
+      "scope": "Технологии и цифровизация применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Страхование",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "telecom.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Телеком",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Телеком",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.sales_and_revenue",
+      "label": "Продажи и выручка — Телеком",
+      "scope": "Продажи и выручка применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.operational_efficiency",
+      "label": "Операционная эффективность — Телеком",
+      "scope": "Операционная эффективность применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.hr_and_talent",
+      "label": "HR и таланты — Телеком",
+      "scope": "HR и таланты применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Телеком",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Телеком",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.risk_and_compliance",
+      "label": "Риски и комплаенс — Телеком",
+      "scope": "Риски и комплаенс применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.technology_and_digital",
+      "label": "Технологии и цифровизация — Телеком",
+      "scope": "Технологии и цифровизация применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Телеком",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "real_estate_and_construction.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Недвижимость и строительство",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Недвижимость и строительство",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.sales_and_revenue",
+      "label": "Продажи и выручка — Недвижимость и строительство",
+      "scope": "Продажи и выручка применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.operational_efficiency",
+      "label": "Операционная эффективность — Недвижимость и строительство",
+      "scope": "Операционная эффективность применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.hr_and_talent",
+      "label": "HR и таланты — Недвижимость и строительство",
+      "scope": "HR и таланты применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Недвижимость и строительство",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Недвижимость и строительство",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.risk_and_compliance",
+      "label": "Риски и комплаенс — Недвижимость и строительство",
+      "scope": "Риски и комплаенс применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.technology_and_digital",
+      "label": "Технологии и цифровизация — Недвижимость и строительство",
+      "scope": "Технологии и цифровизация применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Недвижимость и строительство",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    }
+  ]
+}

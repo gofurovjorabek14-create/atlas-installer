@@ -1,0 +1,65 @@
+{
+  "supergroup_key": "energy_and_utilities",
+  "clusters": [
+    {
+      "key": "energy_and_utilities.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Энергетика и ЖКХ",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Энергетика и ЖКХ",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.sales_and_revenue",
+      "label": "Продажи и выручка — Энергетика и ЖКХ",
+      "scope": "Продажи и выручка применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.operational_efficiency",
+      "label": "Операционная эффективность — Энергетика и ЖКХ",
+      "scope": "Операционная эффективность применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.hr_and_talent",
+      "label": "HR и таланты — Энергетика и ЖКХ",
+      "scope": "HR и таланты применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Энергетика и ЖКХ",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Энергетика и ЖКХ",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.risk_and_compliance",
+      "label": "Риски и комплаенс — Энергетика и ЖКХ",
+      "scope": "Риски и комплаенс применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.technology_and_digital",
+      "label": "Технологии и цифровизация — Энергетика и ЖКХ",
+      "scope": "Технологии и цифровизация применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    },
+    {
+      "key": "energy_and_utilities.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Энергетика и ЖКХ",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Энергетика и ЖКХ»",
+      "supergroup_key": "energy_and_utilities"
+    }
+  ]
+}

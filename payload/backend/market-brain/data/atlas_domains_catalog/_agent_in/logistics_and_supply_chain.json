@@ -1,0 +1,65 @@
+{
+  "supergroup_key": "logistics_and_supply_chain",
+  "clusters": [
+    {
+      "key": "logistics_and_supply_chain.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Логистика и цепочки поставок",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Логистика и цепочки поставок",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.sales_and_revenue",
+      "label": "Продажи и выручка — Логистика и цепочки поставок",
+      "scope": "Продажи и выручка применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.operational_efficiency",
+      "label": "Операционная эффективность — Логистика и цепочки поставок",
+      "scope": "Операционная эффективность применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.hr_and_talent",
+      "label": "HR и таланты — Логистика и цепочки поставок",
+      "scope": "HR и таланты применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Логистика и цепочки поставок",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Логистика и цепочки поставок",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.risk_and_compliance",
+      "label": "Риски и комплаенс — Логистика и цепочки поставок",
+      "scope": "Риски и комплаенс применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.technology_and_digital",
+      "label": "Технологии и цифровизация — Логистика и цепочки поставок",
+      "scope": "Технологии и цифровизация применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    },
+    {
+      "key": "logistics_and_supply_chain.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Логистика и цепочки поставок",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Логистика и цепочки поставок»",
+      "supergroup_key": "logistics_and_supply_chain"
+    }
+  ]
+}

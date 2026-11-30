@@ -1,0 +1,65 @@
+{
+  "supergroup_key": "insurance",
+  "clusters": [
+    {
+      "key": "insurance.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Страхование",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Страхование",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.sales_and_revenue",
+      "label": "Продажи и выручка — Страхование",
+      "scope": "Продажи и выручка применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.operational_efficiency",
+      "label": "Операционная эффективность — Страхование",
+      "scope": "Операционная эффективность применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.hr_and_talent",
+      "label": "HR и таланты — Страхование",
+      "scope": "HR и таланты применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Страхование",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Страхование",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.risk_and_compliance",
+      "label": "Риски и комплаенс — Страхование",
+      "scope": "Риски и комплаенс применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.technology_and_digital",
+      "label": "Технологии и цифровизация — Страхование",
+      "scope": "Технологии и цифровизация применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    },
+    {
+      "key": "insurance.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Страхование",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Страхование»",
+      "supergroup_key": "insurance"
+    }
+  ]
+}

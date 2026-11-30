@@ -1,0 +1,65 @@
+{
+  "supergroup_key": "education",
+  "clusters": [
+    {
+      "key": "education.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Образование",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Образование",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.sales_and_revenue",
+      "label": "Продажи и выручка — Образование",
+      "scope": "Продажи и выручка применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.operational_efficiency",
+      "label": "Операционная эффективность — Образование",
+      "scope": "Операционная эффективность применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.hr_and_talent",
+      "label": "HR и таланты — Образование",
+      "scope": "HR и таланты применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Образование",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Образование",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.risk_and_compliance",
+      "label": "Риски и комплаенс — Образование",
+      "scope": "Риски и комплаенс применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.technology_and_digital",
+      "label": "Технологии и цифровизация — Образование",
+      "scope": "Технологии и цифровизация применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    },
+    {
+      "key": "education.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Образование",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Образование»",
+      "supergroup_key": "education"
+    }
+  ]
+}

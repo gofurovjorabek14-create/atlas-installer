@@ -1,0 +1,65 @@
+{
+  "supergroup_key": "telecom",
+  "clusters": [
+    {
+      "key": "telecom.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Телеком",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Телеком",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.sales_and_revenue",
+      "label": "Продажи и выручка — Телеком",
+      "scope": "Продажи и выручка применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.operational_efficiency",
+      "label": "Операционная эффективность — Телеком",
+      "scope": "Операционная эффективность применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.hr_and_talent",
+      "label": "HR и таланты — Телеком",
+      "scope": "HR и таланты применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Телеком",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Телеком",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.risk_and_compliance",
+      "label": "Риски и комплаенс — Телеком",
+      "scope": "Риски и комплаенс применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.technology_and_digital",
+      "label": "Технологии и цифровизация — Телеком",
+      "scope": "Технологии и цифровизация применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    },
+    {
+      "key": "telecom.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Телеком",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Телеком»",
+      "supergroup_key": "telecom"
+    }
+  ]
+}

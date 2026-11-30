@@ -1,0 +1,65 @@
+{
+  "supergroup_key": "healthcare",
+  "clusters": [
+    {
+      "key": "healthcare.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Здравоохранение",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Здравоохранение",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.sales_and_revenue",
+      "label": "Продажи и выручка — Здравоохранение",
+      "scope": "Продажи и выручка применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.operational_efficiency",
+      "label": "Операционная эффективность — Здравоохранение",
+      "scope": "Операционная эффективность применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.hr_and_talent",
+      "label": "HR и таланты — Здравоохранение",
+      "scope": "HR и таланты применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Здравоохранение",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Здравоохранение",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.risk_and_compliance",
+      "label": "Риски и комплаенс — Здравоохранение",
+      "scope": "Риски и комплаенс применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.technology_and_digital",
+      "label": "Технологии и цифровизация — Здравоохранение",
+      "scope": "Технологии и цифровизация применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    },
+    {
+      "key": "healthcare.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Здравоохранение",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Здравоохранение»",
+      "supergroup_key": "healthcare"
+    }
+  ]
+}

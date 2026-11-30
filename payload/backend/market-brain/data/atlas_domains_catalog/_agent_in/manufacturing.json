@@ -1,0 +1,65 @@
+{
+  "supergroup_key": "manufacturing",
+  "clusters": [
+    {
+      "key": "manufacturing.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Производство",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Производство",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.sales_and_revenue",
+      "label": "Продажи и выручка — Производство",
+      "scope": "Продажи и выручка применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.operational_efficiency",
+      "label": "Операционная эффективность — Производство",
+      "scope": "Операционная эффективность применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.hr_and_talent",
+      "label": "HR и таланты — Производство",
+      "scope": "HR и таланты применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Производство",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Производство",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.risk_and_compliance",
+      "label": "Риски и комплаенс — Производство",
+      "scope": "Риски и комплаенс применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.technology_and_digital",
+      "label": "Технологии и цифровизация — Производство",
+      "scope": "Технологии и цифровизация применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    },
+    {
+      "key": "manufacturing.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Производство",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Производство»",
+      "supergroup_key": "manufacturing"
+    }
+  ]
+}

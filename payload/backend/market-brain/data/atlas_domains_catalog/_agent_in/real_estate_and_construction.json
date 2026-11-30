@@ -1,0 +1,65 @@
+{
+  "supergroup_key": "real_estate_and_construction",
+  "clusters": [
+    {
+      "key": "real_estate_and_construction.finance_and_budgeting",
+      "label": "Финансы и бюджетирование — Недвижимость и строительство",
+      "scope": "Финансы и бюджетирование применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.marketing_and_acquisition",
+      "label": "Маркетинг и привлечение клиентов — Недвижимость и строительство",
+      "scope": "Маркетинг и привлечение клиентов применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.sales_and_revenue",
+      "label": "Продажи и выручка — Недвижимость и строительство",
+      "scope": "Продажи и выручка применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.operational_efficiency",
+      "label": "Операционная эффективность — Недвижимость и строительство",
+      "scope": "Операционная эффективность применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.hr_and_talent",
+      "label": "HR и таланты — Недвижимость и строительство",
+      "scope": "HR и таланты применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.customer_experience_retention",
+      "label": "Клиентский опыт и удержание — Недвижимость и строительство",
+      "scope": "Клиентский опыт и удержание применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.supply_chain_procurement",
+      "label": "Цепочка поставок и закупки — Недвижимость и строительство",
+      "scope": "Цепочка поставок и закупки применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.risk_and_compliance",
+      "label": "Риски и комплаенс — Недвижимость и строительство",
+      "scope": "Риски и комплаенс применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.technology_and_digital",
+      "label": "Технологии и цифровизация — Недвижимость и строительство",
+      "scope": "Технологии и цифровизация применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    },
+    {
+      "key": "real_estate_and_construction.strategy_and_competitive_position",
+      "label": "Стратегия и конкурентная позиция — Недвижимость и строительство",
+      "scope": "Стратегия и конкурентная позиция применительно к отрасли «Недвижимость и строительство»",
+      "supergroup_key": "real_estate_and_construction"
+    }
+  ]
+}
