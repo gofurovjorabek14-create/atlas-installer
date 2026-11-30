@@ -25,7 +25,7 @@
 | `payload/backend/market-brain/tests/test_1c_odata.py:253` | `http://admin:pass@srv/trade` | заглушка в тесте, проверяет, что учётные данные вырезаются из адреса |
 | `payload/backend/iki_core/models/bootstrap.py:123–124` | `"iki"` по умолчанию для MinIO | пароль по умолчанию для локального сервиса, не ключ; записано в KNOWN_ISSUES #12 |
 | тесты `test_obezlichivanie.py`, `test_papki_pochta.py`, `test_sushchnosti_*`, `_подставная_почта.py` | телефоны вида `+998 90 123-45-67`, почты `@firma.uz`, `@filial.uz` | вымышленные данные для тестов обезличивания и разбора почты |
-| `payload/backend/market-brain/tests/test_gos_reestry.py:199–203` | ФИО, дата рождения, почта публичного лица из набора OpenSanctions | не секрет, но личные данные; оставлено до решения владельца (KNOWN_ISSUES #13) |
+| `payload/backend/market-brain/tests/test_gos_reestry.py:199–203` | ФИО, дата рождения, почта публичного лица из набора OpenSanctions | не секрет, но личные данные; оставлено по решению владельца 30.11.2026 (KNOWN_ISSUES #13) |
 | `iki/api/tls.py`, тесты | `192.168.1.x`, `10.0.0.1`, `169.254.169.254` | примеры в документации и проверки защиты от запросов во внутреннюю сеть |
 | `start_pc.py` | `8.8.8.8`, `views@pcr.uu.se` | проверка выхода в сеть; публичный адрес набора UCDP в ссылке на источник |
 
