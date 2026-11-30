@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iki"
+version = "0.1.0"
+description = "Iki — платформа автоматизированного макроэкономического и рыночного анализа для бизнеса (детерминированная симуляция микроагентов)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Proprietary" }
+keywords = ["economics", "market-simulation", "discrete-choice", "logit", "microagents"]
+classifiers = [
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+
+# Ядро работает на чистой стандартной библиотеке — сторонних зависимостей нет.
+dependencies = []
+
+[project.optional-dependencies]
+# Зависимости на чужой ИИ-API здесь нет и не будет: она означала бы путь наружу
+# для данных клиента. Рассуждают детерминированные контуры и локальная языковая
+# модель рядом с движком (см. iki/ARCHITECTURE-LLM.md).
+# Векторизация движка на больших популяциях (по умолчанию — чистый Python).
+fast = ["numpy>=1.24"]
+dev = ["numpy>=1.24"]
+# АСМВ (iki/аудитории, флаг IKI_ROOMS): детектор людей и чтение камер — согласие владельца 19.10.2026.
+# Модель — файл yolox_nano.onnx (Apache-2.0) в data/аудитории/модели, не пакет.
+rooms = ["onnxruntime>=1.31", "opencv-python-headless>=5.0"]
+
+[project.scripts]
+iki = "iki.cli:main"
+
+[tool.setuptools]
+packages = [
+    # Самостоятельный пакет: предиктор регуляторных шоков и антикризисный
+    # хирург. Из `iki` он не импортирует ничего и живёт на голой стандартной
+    # библиотеке — но в этот список попасть обязан. Иначе после установки
+    # `pip install -e .` импорт `atlas_core` разрешается только из корня
+    # дерева: у нас работает, у клиента нет.
+    "atlas_core",
+    "iki",
+    "iki.population",
+    "iki.engine",
+    "iki.algorithms",
+    "iki.analyst",
+    "iki.reports",
+    "iki.api",
+    "iki.brain",
+    "iki.brain.distill",
+]
+
+[tool.setuptools.package-data]
+"iki.api" = ["web/*.html"]
+
+# Строгая типизация ТОЛЬКО для контура локальной модели. Ограничение
+# намеренное: остальное дерево писалось до mypy, и включать его целиком
+# значило бы получить 258 ошибок в чужом коде и перестать смотреть в отчёт
+# вообще. follow_imports=silent проверяет наши файлы, не требуя того же от
+# соседей.
+#
+#   python -m mypy atlas/core/llm --strict --follow-imports=silent
+[tool.mypy]
+python_version = "3.11"
+files = ["atlas/core/llm"]
+strict = true
+follow_imports = "silent"
+ignore_missing_imports = true
+pretty = true
+
+[[tool.mypy.overrides]]
+module = ["llama_cpp.*", "transformers.*", "bitsandbytes.*", "torch.*"]
+ignore_missing_imports = true
